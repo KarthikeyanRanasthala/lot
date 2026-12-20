@@ -3,7 +3,7 @@ use crate::terminal::kitty::{
     BufferingStrategy, ImageId, PlacementId, Presenter, PreviewArea, RgbaFrame,
 };
 use anyhow::{Context, Result, anyhow};
-use dotlottie_rs::{ColorSpace, Player};
+use dotlottie_rs::{ColorSpace, Player, Status};
 use std::{env, ffi::CString, io::Write, time::Duration};
 
 pub mod headless;
@@ -36,7 +36,13 @@ impl AnimationRenderer {
         let mut software_buffer = vec![0_u32; pixels];
         let mut player = Player::new();
         player
-            .set_sw_target(&mut software_buffer, width, height, ColorSpace::ABGR8888S)
+            .set_sw_target(
+                &mut software_buffer,
+                width,
+                width,
+                height,
+                ColorSpace::ABGR8888S,
+            )
             .map_err(|error| anyhow!("could not configure software renderer: {error:?}"))?;
 
         if input.is_dotlottie() {
@@ -93,11 +99,11 @@ impl AnimationRenderer {
     }
 
     pub fn is_playing(&self) -> bool {
-        self.player.is_playing()
+        self.player.status() == Status::Playing
     }
 
     pub fn toggle_pause(&mut self) -> Result<bool> {
-        if self.player.is_playing() {
+        if self.is_playing() {
             self.player
                 .pause()
                 .map_err(|error| anyhow!("could not pause animation: {error:?}"))?;
@@ -106,14 +112,14 @@ impl AnimationRenderer {
                 .play()
                 .map_err(|error| anyhow!("could not resume animation: {error:?}"))?;
         }
-        Ok(self.player.is_playing())
+        Ok(self.is_playing())
     }
 
     pub fn step_frame(&mut self, offset: i8) -> Result<bool> {
         if offset == 0 {
             return Ok(false);
         }
-        if self.player.is_playing() {
+        if self.is_playing() {
             self.player
                 .pause()
                 .map_err(|error| anyhow!("could not pause animation: {error:?}"))?;
@@ -158,12 +164,9 @@ impl AnimationRenderer {
     fn copy_rgba(&mut self) {
         // ABGR8888S encodes a straight-alpha pixel as 0xAABBGGRR. Converting the numeric value
         // to little-endian bytes yields the protocol's required RGBA byte order on every host.
-        for (pixel, rgba) in self
-            .software_buffer
-            .iter()
-            .zip(self.rgba_buffer.chunks_exact_mut(4))
-        {
-            rgba.copy_from_slice(&pixel.to_le_bytes());
+        let (chunks, _) = self.rgba_buffer.as_chunks_mut::<4>();
+        for (pixel, rgba) in self.software_buffer.iter().zip(chunks) {
+            *rgba = pixel.to_le_bytes();
         }
     }
 }

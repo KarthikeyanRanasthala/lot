@@ -27,7 +27,7 @@ jobs:
           fetch-depth: 1
 
       - name: Install pinned Rust toolchain
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@v5
 
       - name: Check that the version tag is unused
         id: version
@@ -42,9 +42,6 @@ jobs:
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch dotlottie-rs and ThorVG
-        run: mise run fetch-dotlottie
-
       - name: Package vendored source
         run: mise run package-source-release "dist/lot-${{ steps.version.outputs.version }}-source.tar.gz"
 
@@ -52,7 +49,7 @@ jobs:
         run: mise run validate-source-release "dist/lot-${{ steps.version.outputs.version }}-source.tar.gz"
 
       - name: Upload source release
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: source-release
           path: |
@@ -81,7 +78,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download source release
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: source-release
           path: source-release
@@ -143,7 +140,7 @@ jobs:
           mv "$bottle_json" "bottles/$(basename "$bottle_json")"
 
       - name: Upload bottle metadata and archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bottle-${{ matrix.artifact }}
           path: bottles/
@@ -164,13 +161,13 @@ jobs:
           fetch-depth: 1
 
       - name: Download source release
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: source-release
           path: release/source
 
       - name: Download bottle artifacts
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           pattern: bottle-*
           path: release/bottles

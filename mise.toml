@@ -1,9 +1,5 @@
 [tools]
-rust = "1.97.0"
-
-[tasks.fetch-dotlottie]
-description = "Fetch dotlottie-rs v0.1.58 as a shallow local dependency"
-run = "scripts/fetch-dotlottie-rs.sh"
+rust = "1.100.1"
 
 [tasks.package-source-release]
 description = "Create a vendored source archive for Homebrew"

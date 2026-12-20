@@ -6,7 +6,7 @@ This repository is an early Rust CLI project named `lot`. `README.md` is the cur
 
 ## Build, Test, and Development Commands
 
-Install the pinned toolchain with `mise install` (or ensure Rust 1.97.0 is active). Once `Cargo.toml` exists, use:
+Install the pinned toolchain with `mise install` (or ensure Rust 1.100.1 is active). Once `Cargo.toml` exists, use:
 
 - `cargo run -- animation.lottie` — run the interactive CLI locally.
 - `cargo test` — run unit and integration tests.

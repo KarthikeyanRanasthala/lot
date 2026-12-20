@@ -88,12 +88,8 @@ remain usable as metadata viewers and show a renderer-unavailable state.
 
 ## Build from source
 
-The pinned `dotlottie-rs` release and its ThorVG submodule are fetched shallowly into the ignored
-`deps/` directory before building.
-
 ```sh
 mise install
-mise run fetch-dotlottie
 cargo run -- animation.lottie
 ```
 

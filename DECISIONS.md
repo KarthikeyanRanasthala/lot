@@ -1,14 +1,23 @@
 # Decisions
 
-## 2026-07-15 — Publish native Homebrew bottles with the source release
+## 2026-12-20 — Consume `dotlottie-rs` directly from crates.io
+
+`dotlottie-rs` v0.1.61+ is published automatically to crates.io on every upstream release with its
+pinned ThorVG C/C++ sources included in the crate archive. `lot` now depends on `dotlottie-rs` from
+crates.io instead of maintaining a separate shallow-clone script into `deps/dotlottie-rs`. Offline
+Homebrew source archives continue to work via `cargo vendor --locked`, which bundles `dotlottie-rs`
+and ThorVG alongside all other Cargo dependencies. ThorVG's `tvg-gif` feature remains disabled
+because upstream notes it does not bound declared GIF dimensions for untrusted inputs.
+
+## 2026-07-15 — Publish native macOS Homebrew bottles with the source release
 
 `lot` remains a Homebrew formula in `KarthikeyanRanasthala/tap`. Its release
-workflow packages the vendored source archive, builds native macOS and Linux
-bottles from that exact archive, and publishes every artifact to the same
+workflow packages the vendored source archive, builds native macOS Apple Silicon
+and Intel bottles from that exact archive, and publishes every artifact to the same
 versioned GitHub Release. The tap formula is updated manually afterward with
 the source checksum and generated bottle checksums. This eliminates the
 Rust/LLVM build dependency for users with a matching bottle while retaining the
-vendored source archive as a fallback. macOS builds use Homebrew's normal
+vendored source archive as a fallback (including on Linux). macOS builds use Homebrew's normal
 ad-hoc signature path; no Developer ID certificate or notarization secret is
 required.
 
