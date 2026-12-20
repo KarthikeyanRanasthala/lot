@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-20 — Publish Apple Silicon macOS bottles only
+
+Homebrew moved Intel macOS (including macOS 26 Tahoe) to Tier 3 support without prebuilt core
+bottles, causing `brew install --build-bottle` on `macos-26-intel` to fail when upgrading `rust`
+and `llvm`. `lot`'s release workflow now builds native bottles for macOS Apple Silicon only, while
+retaining the vendored offline source archive as a build-from-source fallback for Intel macOS and
+Linux users.
+
 ## 2026-12-20 — Use double-buffered image IDs for Ghostty
 
 Ghostty 1.4.0 aligned its Kitty graphics storage (`addImage`) with the Kitty graphics protocol so
