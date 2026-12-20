@@ -284,16 +284,14 @@ fn terminal_strategy(
     term: Option<&str>,
     terminal_program: Option<&str>,
 ) -> Option<BufferingStrategy> {
-    if term == Some("xterm-kitty") || terminal_program == Some("WezTerm") {
+    if matches!(term, Some("xterm-kitty" | "xterm-ghostty"))
+        || matches!(terminal_program, Some("WezTerm" | "Ghostty" | "ghostty"))
+    {
         return Some(BufferingStrategy::Double);
     }
 
-    if term == Some("xterm-ghostty") {
-        return Some(BufferingStrategy::Single);
-    }
-
     match terminal_program {
-        Some("Ghostty" | "ghostty" | "Warp" | "WarpTerminal") => Some(BufferingStrategy::Single),
+        Some("Warp" | "WarpTerminal") => Some(BufferingStrategy::Single),
         _ => None,
     }
 }
@@ -353,7 +351,11 @@ mod tests {
         );
         assert_eq!(
             terminal_strategy(Some("xterm-ghostty"), None),
-            Some(BufferingStrategy::Single)
+            Some(BufferingStrategy::Double)
+        );
+        assert_eq!(
+            terminal_strategy(None, Some("ghostty")),
+            Some(BufferingStrategy::Double)
         );
         assert_eq!(
             terminal_strategy(None, Some("WarpTerminal")),

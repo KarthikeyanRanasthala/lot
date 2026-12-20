@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-20 — Use double-buffered image IDs for Ghostty
+
+Ghostty 1.4.0 aligned its Kitty graphics storage (`addImage`) with the Kitty graphics protocol so
+retransmitting an existing image ID removes all active placements for that ID. With `lot`'s
+single-ID strategy, the active placement disappeared between the end of `a=t` upload and the
+synchronized `a=p` placement, causing visible frame flicker. Switching Ghostty to double-buffered
+image IDs uploads into the inactive buffer while keeping the front frame visible, then swaps
+placements atomically inside synchronized output (`CSI ? 2026 h/l`).
+
 ## 2026-12-20 — Consume `dotlottie-rs` directly from crates.io
 
 `dotlottie-rs` v0.1.61+ is published automatically to crates.io on every upstream release with its

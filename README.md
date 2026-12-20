@@ -80,7 +80,7 @@ with a compatible Kitty-graphics implementation that `lot` currently recognizes:
 | --- | --- | --- |
 | Kitty | Supported | Double-buffered frame updates |
 | WezTerm | Supported; Kitty graphics are enabled by default | Double-buffered frame updates |
-| Ghostty | Supported | Stable single-image updates |
+| Ghostty | Supported | Double-buffered frame updates |
 | Warp | Supported | Stable single-image updates |
 
 Frames are capped at 30 fps while the animation timeline follows wall-clock time. Other terminals

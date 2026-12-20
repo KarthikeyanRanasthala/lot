@@ -63,7 +63,7 @@ initial theme.
 
 - Kitty uses double-buffered image IDs.
 - WezTerm uses double-buffered image IDs.
-- Ghostty uses a stable single image ID.
+- Ghostty uses double-buffered image IDs.
 - Warp uses a stable single image ID.
 
 Keep the terminal transport separate from loading, rendering, and TUI layout so buffering
